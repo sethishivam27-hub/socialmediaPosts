@@ -1,3 +1,18 @@
 {
-  "published": []
+  "published": [
+    {
+      "date": "2026-12-30",
+      "published_at_utc": "2026-12-30T11:05:38.827409+00:00",
+      "pillar": "ai-search-geo",
+      "topic_slug": "why-chatgpt-skips-js-ecommerce-stores",
+      "cta_type": "free_checker",
+      "platforms": [
+        "instagram",
+        "facebook",
+        "tiktok",
+        "pinterest",
+        "youtube"
+      ]
+    }
+  ]
 }
