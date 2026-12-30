@@ -177,9 +177,20 @@ def cmd_publish(brief_path: Path, live: bool):
     client = get_client()
     results = {}
 
+    # Standard links block appended cleanly if not already present
+    checker_url = "https://www.noovernightmillions.com/ai-visibility-checker"
+    buy_url = "https://www.noovernightmillions.com/buy.html"
+    links_footer = (
+        f"\n\nFree 0-100 AI Store Checker (zero email wall): {checker_url}"
+        f"\nFull Playbook + Ready-Made AI Prompts ($24.99 one-time): {buy_url}"
+    )
+
     # 1. Instagram Carousel (verified Composio schema)
     if assets["ig_slides"] and ig_user_id:
-        ig_caption = brief["instagram"]["caption"] + "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
+        base_ig = brief["instagram"]["caption"]
+        if buy_url not in base_ig:
+            base_ig += links_footer
+        ig_caption = base_ig + "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
         slide_urls = [f"{media_base}/{date_str}/instagram/{s.name}" for s in assets["ig_slides"]]
         container = exec_toolkit_tool(
             client,
@@ -210,6 +221,9 @@ def cmd_publish(brief_path: Path, live: bool):
     # 2. Facebook Page Multi-Photo Post (verified Composio schema)
     if assets["ig_slides"] and fb_page_id:
         fb_caption = brief["instagram"]["caption"]
+        if buy_url not in fb_caption:
+            fb_caption += links_footer
+        fb_caption += "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
         photo_urls = [f"{media_base}/{date_str}/instagram/{s.name}" for s in assets["ig_slides"]]
         results["facebook"] = exec_toolkit_tool(
             client,
@@ -219,14 +233,18 @@ def cmd_publish(brief_path: Path, live: bool):
 
     # 3. TikTok Video (verified Composio schema)
     if assets["video"]:
-        tt_caption = brief["tiktok"]["caption"] + " " + " ".join(brief["tiktok"].get("hashtags", []))
+        tt_caption = (
+            brief["tiktok"]["caption"]
+            + " | Book ($24.99): noovernightmillions.com/buy.html "
+            + " ".join(brief["tiktok"].get("hashtags", []))
+        )
         video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
         results["tiktok"] = exec_toolkit_tool(
             client,
             "TIKTOK_PUBLISH_VIDEO",
             {
                 "video_url": video_url,
-                "caption": tt_caption[:150],
+                "caption": tt_caption[:2200],
                 "privacy_level": "PUBLIC_TO_EVERYONE",
             },
         )
@@ -285,7 +303,10 @@ def cmd_publish(brief_path: Path, live: bool):
             "platforms": list(results.keys()),
         }
     )
-    print("LIVE PUBLISH COMPLETE:", json.dumps(list(results.keys())))
+    print("LIVE PUBLISH SUMMARY:")
+    for plat, val in results.items():
+        s = json.dumps(val)
+        print(f"  [{plat.upper()}] {s[:350]}")
 
 
 if __name__ == "__main__":
