@@ -250,6 +250,31 @@ def cmd_publish(brief_path: Path, live: bool):
             pin_results.append(res)
         results["pinterest"] = pin_results
 
+    # 5. YouTube Shorts (verified Composio schema: YOUTUBE_MULTIPART_UPLOAD_VIDEO)
+    if assets["video"]:
+        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
+        yt_title = (brief["tiktok"]["hook"][:88].rstrip(".") + " #Shorts")[:100]
+        yt_desc = (
+            brief["tiktok"]["caption"]
+            + "\n\nFree 0-100 AI Visibility Checker (no email wall): https://www.noovernightmillions.com/ai-visibility-checker"
+            + "\nNo Overnight Millions Playbook ($24.99 one-time): https://www.noovernightmillions.com/buy.html\n\n"
+            + " ".join(brief["tiktok"].get("hashtags", []))
+            + " #Shorts"
+        )
+        yt_tags = [t.lstrip("#") for t in brief["tiktok"].get("hashtags", [])] + ["Shorts", "ecommerceSEO", "AISEO"]
+        results["youtube"] = exec_toolkit_tool(
+            client,
+            "YOUTUBE_MULTIPART_UPLOAD_VIDEO",
+            {
+                "title": yt_title,
+                "description": yt_desc,
+                "categoryId": "27",
+                "privacyStatus": "public",
+                "videoFile": video_url,
+                "tags": yt_tags,
+            },
+        )
+
     append_history(
         {
             "date": date_str,
