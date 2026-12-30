@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-30",
+  "pillar": "ai-search-geo",
+  "topic_slug": "why-chatgpt-skips-js-ecommerce-stores",
+  "cta_type": "free_checker",
+  "instagram": {
+    "mode": "carousel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "AI SEARCH REALITY · 2026",
+        "headline": "Why ChatGPT skips 80% of online stores.",
+        "body": "Most e-commerce brands do not have a product problem. They have an invisible-HTML problem.",
+        "stat": "If an AI crawler sees blank JavaScript, it moves on to your competitor."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE EVERYDAY ANALOGY",
+        "headline": "Picture a great shop with the lights off.",
+        "body": "Imagine walking up to a US hiking gear store where the front door is locked and there is no price sign. You leave in three seconds. AI bots do the exact same thing.",
+        "stat": "Human shoppers wait for animations. AI search bots do not."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "CHECK 01 · AI BOT ACCESS",
+        "headline": "Are you blocking AI crawlers by mistake?",
+        "body": "Many default store firewalls and robots.txt files block GPTBot, PerplexityBot, and ClaudeBot without telling the founder.",
+        "stat": "Blocked crawler = zero chance of appearing in AI recommendations."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "CHECK 02 · RAW HTML READABILITY",
+        "headline": "AI bots read raw HTML, not fancy scripts.",
+        "body": "When your product specs, prices, and shipping terms only load after heavy client-side JavaScript, AI search engines read an empty shelf.",
+        "stat": "Clean server-rendered HTML makes your catalog readable in milliseconds."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "CHECK 03 · STRUCTURED CLARITY",
+        "headline": "No clear product data, no clickable citation.",
+        "body": "AI assistants look for verified brand identity, clear product specs, FAQs, and a clean AI site directory before recommending your link to a US buyer.",
+        "stat": "Clarity beats hype every single time in AI search."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL · ZERO EMAIL WALL",
+        "headline": "Test your store in 0.4 seconds.",
+        "body": "Drop your store URL into our free AI Visibility Checker. Get a 0 to 100 score across 10 technical checks plus Blog Readiness (E-E-A-T, AEO, GEO) with zero signup.",
+        "cta_pill": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Most US e-commerce stores spend thousands on Meta ads while staying completely invisible to ChatGPT, Perplexity, and Google AI Overviews.\n\nIt is rarely your product. Usually, AI crawlers hit a blocked robots.txt, blank JavaScript, or missing product data clarity.\n\nWant to see exactly what is missing on your store right now? Run a free 0.4-second scan at noovernightmillions.com/ai-visibility-checker (zero login, zero email wall). Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.\n\nSave this checklist for your next deploy.",
+    "hashtags": [
+      "#ecommerceseo",
+      "#shopifytips",
+      "#aiseo",
+      "#geo",
+      "#indiehackers",
+      "#ecommercefounder",
+      "#technicalseo"
+    ]
+  },
+  "tiktok": {
+    "hook": "Why ChatGPT skips most online stores when US buyers ask for recommendations.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "AI SEARCH REALITY",
+        "headline": "Why ChatGPT skips most online stores.",
+        "spoken": "Here is an honest question for anyone running an online store in the US. When buyers ask ChatGPT for products in your niche, does your store show up?"
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "It is not your product. It is your HTML.",
+        "spoken": "For most Shopify and custom stores, the answer is no. Not because your product is bad, but because AI crawlers cannot actually read your pages."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHAT BREAKS FIRST",
+        "headline": "Blocked bots and blank JavaScript.",
+        "spoken": "AI search bots do not wait around for heavy scripts to finish loading. And half the time, a default firewall or robots file is blocking them completely."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "HOW TO CHECK FREE",
+        "headline": "See every gap in 0.4 seconds.",
+        "spoken": "You do not need a 300 dollar SEO subscription to check this. We built a free AI Visibility Checker that scans 10 core signals plus your blog readiness in less than half a second."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "ZERO LOGIN · ZERO EMAIL WALL",
+        "headline": "Check your 0 to 100 score free.",
+        "spoken": "Zero signup, zero email wall. Drop your store link into noovernightmillions.com slash ai visibility checker and see your score out of 100.",
+        "cta": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Does ChatGPT actually see your online store? Test your store's 0 to 100 AI Visibility score free in 0.4 seconds (no email wall) at noovernightmillions.com/ai-visibility-checker",
+    "hashtags": [
+      "#ecommerceseo",
+      "#shopify",
+      "#aiseo",
+      "#indiehackers",
+      "#smallbusinessusa"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "Why ChatGPT Skips Most Online Stores: 4-Point AI Visibility Checklist (2026)",
+      "eyebrow": "FREE E-COMMERCE AI CHECKLIST",
+      "headline": "4 Reasons ChatGPT Skips Your Online Store",
+      "bullets": [
+        "AI crawlers (GPTBot, PerplexityBot, ClaudeBot) blocked in robots.txt",
+        "Product specs hidden behind heavy client-side JavaScript",
+        "Missing structured product, price, and brand clarity signals",
+        "No clean AI site directory or direct-answer Q&A formatting"
+      ],
+      "cta": "Run Free 0-100 Store Scan (No Email Wall)",
+      "description": "Make sure ChatGPT, Perplexity, and Google AI Overviews can actually read and cite your online store. Run an instant 0.4-second free AI Visibility check across 10 technical signals and Blog Readiness at noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Shopify, WooCommerce & Custom Stores",
+      "eyebrow": "FREE TOOL · ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "Works on Shopify, WooCommerce, Next.js, WordPress, and custom sites",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Test Your Store URL Free ->",
+      "description": "Stop guessing whether AI search engines can read your e-commerce catalog. Test your store URL in 0.4 seconds and see every missing signal out of 100 at noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}

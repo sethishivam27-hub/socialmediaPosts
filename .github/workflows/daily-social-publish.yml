@@ -1,0 +1,92 @@
+name: Daily USA Social Autopilot (IG + FB + TikTok + Pinterest)
+
+on:
+  schedule:
+    # 14:00 UTC = 9:00 AM EST (USA Morning Peak) / 3:00 PM CET
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: "Date folder YYYY-MM-DD (leave blank for today UTC)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run only (true = verify without posting, false = LIVE publish)"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  publish-daily-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout socialmediaPosts
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lightweight dependencies
+        run: pip install -q -r scripts/requirements.txt
+
+      - name: Resolve target date & check pack exists
+        id: check_pack
+        run: |
+          TARGET="${{ github.event.inputs.target_date }}"
+          if [[ -z "$TARGET" ]]; then
+            TARGET="$(date -u +%Y-%m-%d)"
+          fi
+          echo "target_date=$TARGET" >> "$GITHUB_OUTPUT"
+          if [[ -f "${TARGET}/brief.json" ]]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Found scheduled pack: ${TARGET}/brief.json"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No scheduled pack for ${TARGET}. Skipping cleanly."
+          fi
+
+      - name: Check duplicate publish guard
+        id: dup_check
+        if: steps.check_pack.outputs.exists == 'true'
+        run: |
+          TARGET="${{ steps.check_pack.outputs.target_date }}"
+          if [[ -f "history.json" ]] && grep -q "\"date\": \"${TARGET}\"" history.json; then
+            echo "already_published=true" >> "$GITHUB_OUTPUT"
+            echo "Date ${TARGET} already published in history.json. Skipping."
+          else
+            echo "already_published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run Hygiene Gate & Publish via Composio MCP
+        if: steps.check_pack.outputs.exists == 'true' && (steps.dup_check.outputs.already_published == 'false' || github.event.inputs.dry_run == 'true')
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          FACEBOOK_PAGE_ID: ${{ secrets.FACEBOOK_PAGE_ID }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          PINTEREST_BOARD_ID: ${{ secrets.PINTEREST_BOARD_ID }}
+          PUBLIC_MEDIA_BASE_URL: https://raw.githubusercontent.com/sethishivam27-hub/socialmediaPosts/main
+        run: |
+          TARGET="${{ steps.check_pack.outputs.target_date }}"
+          python3 scripts/hygiene_check.py "${TARGET}/brief.json"
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "${{ github.event.inputs.dry_run }}" == "true" ]]; then
+            python3 scripts/publish_composio.py --brief "${TARGET}/brief.json" --dry-run
+          else
+            python3 scripts/publish_composio.py --brief "${TARGET}/brief.json" --live
+          fi
+
+      - name: Commit updated history.json after LIVE publish
+        if: steps.check_pack.outputs.exists == 'true' && steps.dup_check.outputs.already_published == 'false' && !(github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run == 'true')
+        run: |
+          if [[ -f "scripts/history.json" ]]; then
+            cp scripts/history.json history.json
+            git config user.name "No Overnight Millions Bot"
+            git config user.email "noovernightmillions@gmail.com"
+            git add history.json
+            git diff --cached --quiet || git commit -m "Log published pack ${{ steps.check_pack.outputs.target_date }}"
+            git push
+          fi

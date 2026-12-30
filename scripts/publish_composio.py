@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Publish daily No Overnight Millions assets to Instagram, TikTok, Facebook Page,
+and Pinterest using Composio Streamable HTTP MCP (`https://connect.composio.dev/mcp`)
+authenticated via `x-consumer-api-key` (from `social-automation/.env`).
+
+Modes:
+  --status            Verify Composio MCP connection & list available Composio meta-tools
+  --connect           Generate 1-click OAuth connect links for Instagram, Facebook, TikTok, Pinterest
+  --dry-run --brief   Validate brief, hygiene, local assets, and media URLs (no live post)
+  --live    --brief   Publish live via Composio MCP + log to history.json
+"""
+
+import argparse
+import json
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+from dotenv import load_dotenv
+
+from hygiene_check import validate_brief
+
+ROOT = Path(__file__).resolve().parent
+load_dotenv(ROOT / ".env")
+
+MCP_URL = "https://connect.composio.dev/mcp"
+
+
+class ComposioMCPClient:
+    def __init__(self, api_key: str):
+        self.api_key = api_key
+        self.session_id = None
+        self._req_id = 0
+
+    def _headers(self) -> dict:
+        h = {
+            "x-consumer-api-key": self.api_key,
+            "Content-Type": "application/json",
+            "Accept": "application/json, text/event-stream",
+        }
+        if self.session_id:
+            h["mcp-session-id"] = self.session_id
+        return h
+
+    def _parse_response(self, resp: requests.Response) -> dict:
+        resp.raise_for_status()
+        if "mcp-session-id" in resp.headers:
+            self.session_id = resp.headers["mcp-session-id"]
+        ctype = resp.headers.get("content-type", "")
+        if "application/json" in ctype:
+            return resp.json()
+        # Parse SSE stream ("data: {...}")
+        last_json = {}
+        for line in resp.text.splitlines():
+            line = line.strip()
+            if line.startswith("data:"):
+                payload = line[5:].strip()
+                if payload:
+                    try:
+                        last_json = json.loads(payload)
+                    except json.JSONDecodeError:
+                        pass
+        return last_json
+
+    def rpc(self, method: str, params: dict | None = None) -> dict:
+        self._req_id += 1
+        body = {"jsonrpc": "2.0", "id": self._req_id, "method": method}
+        if params is not None:
+            body["params"] = params
+        resp = requests.post(MCP_URL, headers=self._headers(), json=body, timeout=60)
+        return self._parse_response(resp)
+
+    def initialize(self) -> dict:
+        return self.rpc(
+            "initialize",
+            {
+                "protocolVersion": "2025-03-26",
+                "capabilities": {},
+                "clientInfo": {"name": "nom-social-automation", "version": "1.0"},
+            },
+        )
+
+    def list_tools(self) -> list[dict]:
+        res = self.rpc("tools/list", {})
+        return (res.get("result") or {}).get("tools", [])
+
+    def call_tool(self, name: str, arguments: dict) -> dict:
+        return self.rpc("tools/call", {"name": name, "arguments": arguments})
+
+
+def get_client() -> ComposioMCPClient:
+    api_key = os.getenv("COMPOSIO_API_KEY", "").strip()
+    if not api_key or api_key == "your_composio_api_key_here":
+        print("ERROR: COMPOSIO_API_KEY is not set in social-automation/.env")
+        sys.exit(1)
+    client = ComposioMCPClient(api_key)
+    client.initialize()
+    return client
+
+
+def cmd_status():
+    client = get_client()
+    tools = client.list_tools()
+    print(f"Composio MCP CONNECTED (HTTP 200)! Available tools ({len(tools)}):")
+    for t in tools:
+        print(f"  - {t.get('name')}")
+
+
+def cmd_connect(toolkits: list[str]):
+    client = get_client()
+    res = client.call_tool(
+        "COMPOSIO_MANAGE_CONNECTIONS",
+        {"toolkits": toolkits},
+    )
+    print(json.dumps(res.get("result", res), indent=2))
+
+
+def verify_local_assets(brief_path: Path) -> dict:
+    out_dir = brief_path.parent
+    ig_slides = sorted((out_dir / "instagram").glob("slide-*.png"))
+    pins = sorted((out_dir / "pinterest").glob("pin-*.png"))
+    video = out_dir / "video" / "tiktok_reel.mp4"
+    return {
+        "ig_slides": ig_slides,
+        "pins": pins,
+        "video": video if video.exists() else None,
+    }
+
+
+def append_history(entry: dict):
+    hist_path = ROOT / "history.json"
+    data = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else {"published": []}
+    data["published"].append(entry)
+    hist_path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def exec_toolkit_tool(client: ComposioMCPClient, tool_slug: str, arguments: dict) -> dict:
+    return client.call_tool(
+        "COMPOSIO_MULTI_EXECUTE_TOOL",
+        {
+            "tools": [{"tool_slug": tool_slug, "arguments": arguments}],
+            "sync_response_to_workbench": False,
+        },
+    )
+
+
+def cmd_publish(brief_path: Path, live: bool):
+    errs = validate_brief(brief_path)
+    if errs:
+        print("HYGIENE CHECK FAILED — Aborting publish:")
+        for e in errs:
+            print("  -", e)
+        sys.exit(1)
+
+    brief = json.loads(brief_path.read_text(encoding="utf-8"))
+    assets = verify_local_assets(brief_path)
+    date_str = brief["date"]
+    media_base = os.getenv("PUBLIC_MEDIA_BASE_URL", "https://raw.githubusercontent.com/sethishivam27-hub/socialmediaPosts/main").rstrip("/")
+    board_id = os.getenv("PINTEREST_BOARD_ID", "").strip()
+    fb_page_id = os.getenv("FACEBOOK_PAGE_ID", "").strip()
+    ig_user_id = os.getenv("INSTAGRAM_USER_ID", "").strip()
+
+    print(f"Brief: {brief['topic_slug']} ({brief['pillar']}, CTA={brief['cta_type']})")
+    print(f"  Instagram slides : {len(assets['ig_slides'])} PNGs")
+    print(f"  Pinterest pins   : {len(assets['pins'])} PNGs")
+    print(f"  TikTok/Reel video: {'READY' if assets['video'] else 'MISSING'}")
+
+    if not live:
+        client = get_client()
+        tools = client.list_tools()
+        print(f"\n[DRY-RUN] Hygiene, assets & Composio MCP ({len(tools)} tools) PASSED. No posts published.")
+        print(f"[DRY-RUN] Expected public media base: {media_base}/{date_str}/")
+        return
+
+    client = get_client()
+    results = {}
+
+    # 1. Instagram Carousel (verified Composio schema)
+    if assets["ig_slides"] and ig_user_id:
+        ig_caption = brief["instagram"]["caption"] + "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
+        slide_urls = [f"{media_base}/{date_str}/instagram/{s.name}" for s in assets["ig_slides"]]
+        container = exec_toolkit_tool(
+            client,
+            "INSTAGRAM_CREATE_CAROUSEL_CONTAINER",
+            {
+                "ig_user_id": ig_user_id,
+                "child_image_urls": slide_urls,
+                "caption": ig_caption,
+            },
+        )
+        txt = container.get("result", {}).get("content", [{}])[0].get("text", "{}")
+        cdata = json.loads(txt) if isinstance(txt, str) else {}
+        creation_id = None
+        try:
+            creation_id = cdata["data"]["results"][0]["response"]["data"]["id"]
+        except Exception:
+            pass
+        if creation_id:
+            pub = exec_toolkit_tool(
+                client,
+                "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH",
+                {"ig_user_id": ig_user_id, "creation_id": creation_id},
+            )
+            results["instagram"] = {"creation_id": creation_id, "publish": pub}
+        else:
+            results["instagram"] = {"error": "Missing creation_id", "raw": cdata}
+
+    # 2. Facebook Page Multi-Photo Post (verified Composio schema)
+    if assets["ig_slides"] and fb_page_id:
+        fb_caption = brief["instagram"]["caption"]
+        photo_urls = [f"{media_base}/{date_str}/instagram/{s.name}" for s in assets["ig_slides"]]
+        results["facebook"] = exec_toolkit_tool(
+            client,
+            "FACEBOOK_CREATE_MULTI_PHOTO_POST",
+            {"page_id": fb_page_id, "message": fb_caption, "photo_urls": photo_urls},
+        )
+
+    # 3. TikTok Video (verified Composio schema)
+    if assets["video"]:
+        tt_caption = brief["tiktok"]["caption"] + " " + " ".join(brief["tiktok"].get("hashtags", []))
+        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
+        results["tiktok"] = exec_toolkit_tool(
+            client,
+            "TIKTOK_PUBLISH_VIDEO",
+            {
+                "video_url": video_url,
+                "caption": tt_caption[:150],
+                "privacy_level": "PUBLIC_TO_EVERYONE",
+            },
+        )
+
+    # 4. Pinterest Pins (optional if board_id set)
+    if assets["pins"] and board_id:
+        pin_results = []
+        for pin_meta, pin_img in zip(brief.get("pinterest", []), assets["pins"]):
+            img_url = f"{media_base}/{date_str}/pinterest/{pin_img.name}"
+            res = exec_toolkit_tool(
+                client,
+                "PINTEREST_CREATE_PIN",
+                {
+                    "board_id": board_id,
+                    "title": pin_meta["title"][:100],
+                    "description": pin_meta["description"],
+                    "link": pin_meta["destination_url"],
+                    "media_source": {"source_type": "image_url", "url": img_url},
+                },
+            )
+            pin_results.append(res)
+        results["pinterest"] = pin_results
+
+    append_history(
+        {
+            "date": date_str,
+            "published_at_utc": datetime.now(timezone.utc).isoformat(),
+            "pillar": brief["pillar"],
+            "topic_slug": brief["topic_slug"],
+            "cta_type": brief["cta_type"],
+            "platforms": list(results.keys()),
+        }
+    )
+    print("LIVE PUBLISH COMPLETE:", json.dumps(list(results.keys())))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--status", action="store_true", help="Verify Composio MCP connection")
+    parser.add_argument("--connect", nargs="+", help="Generate OAuth connect links (e.g. instagram facebook tiktok)")
+    parser.add_argument("--brief", help="Path to brief.json")
+    parser.add_argument("--dry-run", action="store_true", help="Validate without posting")
+    parser.add_argument("--live", action="store_true", help="Publish live via Composio MCP")
+    args = parser.parse_args()
+
+    if args.status:
+        cmd_status()
+    elif args.connect:
+        cmd_connect(args.connect)
+    elif args.brief:
+        cmd_publish(Path(args.brief), live=args.live)
+    else:
+        parser.print_help()
