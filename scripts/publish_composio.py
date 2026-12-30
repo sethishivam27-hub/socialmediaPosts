@@ -186,19 +186,22 @@ def cmd_publish(brief_path: Path, live: bool):
         f"\nFull Playbook + Ready-Made AI Prompts ($24.99 one-time): {buy_url}"
     )
 
-    # 1. Instagram Carousel (verified Composio schema)
-    if assets["ig_slides"] and ig_user_id:
+    # 1. Instagram Reel (default — with custom Brand Kit thumbnail.png cover)
+    if assets["video"] and ig_user_id:
         base_ig = brief["instagram"]["caption"]
         if buy_url not in base_ig:
             base_ig += links_footer
         ig_caption = base_ig + "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
-        slide_urls = [f"{media_base}/{date_str}/instagram/{s.name}" for s in assets["ig_slides"]]
+        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
+        cover_url = f"{media_base}/{date_str}/video/thumbnail.png"
         container = exec_toolkit_tool(
             client,
-            "INSTAGRAM_CREATE_CAROUSEL_CONTAINER",
+            "INSTAGRAM_CREATE_MEDIA_CONTAINER",
             {
                 "ig_user_id": ig_user_id,
-                "child_image_urls": slide_urls,
+                "media_type": "REELS",
+                "video_url": video_url,
+                "cover_url": cover_url,
                 "caption": ig_caption,
             },
         )
@@ -213,23 +216,28 @@ def cmd_publish(brief_path: Path, live: bool):
             pub = exec_toolkit_tool(
                 client,
                 "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH",
-                {"ig_user_id": ig_user_id, "creation_id": creation_id},
+                {
+                    "ig_user_id": ig_user_id,
+                    "creation_id": creation_id,
+                    "max_wait_seconds": 90,
+                    "poll_interval_seconds": 5,
+                },
             )
-            results["instagram"] = {"creation_id": creation_id, "publish": pub}
+            results["instagram_reel"] = {"creation_id": creation_id, "publish": pub}
         else:
-            results["instagram"] = {"error": "Missing creation_id", "raw": cdata}
+            results["instagram_reel"] = {"error": "Missing creation_id", "raw": cdata}
 
-    # 2. Facebook Page Multi-Photo Post (verified Composio schema)
-    if assets["ig_slides"] and fb_page_id:
+    # 2. Facebook Page Reel (direct video reel on Facebook Page)
+    if assets["video"] and fb_page_id:
         fb_caption = brief["instagram"]["caption"]
         if buy_url not in fb_caption:
             fb_caption += links_footer
         fb_caption += "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
-        photo_urls = [f"{media_base}/{date_str}/instagram/{s.name}" for s in assets["ig_slides"]]
-        results["facebook"] = exec_toolkit_tool(
+        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
+        results["facebook_reel"] = exec_toolkit_tool(
             client,
-            "FACEBOOK_CREATE_MULTI_PHOTO_POST",
-            {"page_id": fb_page_id, "message": fb_caption, "photo_urls": photo_urls},
+            "FACEBOOK_PUBLISH_PAGE_REEL",
+            {"page_id": fb_page_id, "video_url": video_url, "description": fb_caption},
         )
 
     # 3 & 5. Upload MP4 once to Composio S3 via Workbench -> publish TikTok + YouTube Shorts
