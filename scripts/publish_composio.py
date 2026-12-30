@@ -227,6 +227,44 @@ def cmd_publish(brief_path: Path, live: bool):
         else:
             results["instagram_reel"] = {"error": "Missing creation_id", "raw": cdata}
 
+    # 1b. Instagram Feed Photo Post (slide-01.png, 1080x1350) alongside the Reel
+    if assets["ig_slides"] and ig_user_id:
+        base_ig = brief["instagram"]["caption"]
+        if buy_url not in base_ig:
+            base_ig += links_footer
+        ig_caption = base_ig + "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
+        post_img_url = f"{media_base}/{date_str}/instagram/{assets['ig_slides'][0].name}"
+        img_container = exec_toolkit_tool(
+            client,
+            "INSTAGRAM_CREATE_MEDIA_CONTAINER",
+            {
+                "ig_user_id": ig_user_id,
+                "image_url": post_img_url,
+                "caption": ig_caption,
+            },
+        )
+        img_txt = img_container.get("result", {}).get("content", [{}])[0].get("text", "{}")
+        img_data = json.loads(img_txt) if isinstance(img_txt, str) else {}
+        img_creation_id = None
+        try:
+            img_creation_id = img_data["data"]["results"][0]["response"]["data"]["id"]
+        except Exception:
+            pass
+        if img_creation_id:
+            img_pub = exec_toolkit_tool(
+                client,
+                "INSTAGRAM_POST_IG_USER_MEDIA_PUBLISH",
+                {
+                    "ig_user_id": ig_user_id,
+                    "creation_id": img_creation_id,
+                    "max_wait_seconds": 60,
+                    "poll_interval_seconds": 5,
+                },
+            )
+            results["instagram_post"] = {"creation_id": img_creation_id, "publish": img_pub}
+        else:
+            results["instagram_post"] = {"error": "Missing creation_id", "raw": img_data}
+
     # 2. Facebook Page Reel (direct video reel on Facebook Page)
     if assets["video"] and fb_page_id:
         fb_caption = brief["instagram"]["caption"]
@@ -238,6 +276,19 @@ def cmd_publish(brief_path: Path, live: bool):
             client,
             "FACEBOOK_PUBLISH_PAGE_REEL",
             {"page_id": fb_page_id, "video_url": video_url, "description": fb_caption},
+        )
+
+    # 2b. Facebook Page Photo Post (slide-01.png) alongside the Reel
+    if assets["ig_slides"] and fb_page_id:
+        fb_caption = brief["instagram"]["caption"]
+        if buy_url not in fb_caption:
+            fb_caption += links_footer
+        fb_caption += "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
+        post_img_url = f"{media_base}/{date_str}/instagram/{assets['ig_slides'][0].name}"
+        results["facebook_post"] = exec_toolkit_tool(
+            client,
+            "FACEBOOK_CREATE_PHOTO_POST",
+            {"page_id": fb_page_id, "photo_url": post_img_url, "message": fb_caption},
         )
 
     # 3 & 5. Upload MP4s to Composio S3 via Workbench -> YouTube Shorts (with music) + TikTok (silent, no music)
