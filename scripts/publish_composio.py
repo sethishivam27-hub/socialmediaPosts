@@ -240,9 +240,10 @@ def cmd_publish(brief_path: Path, live: bool):
             {"page_id": fb_page_id, "video_url": video_url, "description": fb_caption},
         )
 
-    # 3 & 5. Upload MP4 once to Composio S3 via Workbench -> publish TikTok + YouTube Shorts
+    # 3 & 5. Upload MP4s to Composio S3 via Workbench -> YouTube Shorts (with music) + TikTok (silent, no music)
     if assets["video"]:
         video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
+        tiktok_silent_url = f"{media_base}/{date_str}/video/tiktok_silent.mp4"
         tt_caption = (
             brief["tiktok"]["caption"]
             + " | Book ($24.99): noovernightmillions.com/buy.html "
@@ -261,20 +262,26 @@ def cmd_publish(brief_path: Path, live: bool):
         wb_code = (
             f"import urllib.request, json\n"
             f"urllib.request.urlretrieve({json.dumps(video_url)}, '/tmp/daily_video.mp4')\n"
-            f"up_data, up_err = upload_local_file('/tmp/daily_video.mp4')\n"
-            f"file_obj = {{'name': 'tiktok_reel.mp4', 'mimetype': 'video/mp4', 's3key': up_data['s3key']}}\n"
+            f"up_yt, _ = upload_local_file('/tmp/daily_video.mp4')\n"
+            f"yt_file = {{'name': 'tiktok_reel.mp4', 'mimetype': 'video/mp4', 's3key': up_yt['s3key']}}\n"
+            f"try:\n"
+            f"    urllib.request.urlretrieve({json.dumps(tiktok_silent_url)}, '/tmp/tiktok_silent.mp4')\n"
+            f"    up_tt, _ = upload_local_file('/tmp/tiktok_silent.mp4')\n"
+            f"    tt_file = {{'name': 'tiktok_silent.mp4', 'mimetype': 'video/mp4', 's3key': up_tt['s3key']}}\n"
+            f"except Exception:\n"
+            f"    tt_file = yt_file\n"
             f"yt_res, yt_err = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', {{"
             f"'title': {json.dumps(yt_title)}, 'description': {json.dumps(yt_desc)}, "
-            f"'categoryId': '27', 'privacyStatus': 'public', 'videoFile': file_obj, 'tags': {json.dumps(yt_tags)}}})\n"
+            f"'categoryId': '27', 'privacyStatus': 'public', 'videoFile': yt_file, 'tags': {json.dumps(yt_tags)}}})\n"
             f"tt_res, tt_err = run_composio_tool('TIKTOK_UPLOAD_VIDEO', {{"
-            f"'file_to_upload': file_obj, 'publish': False, 'privacy_level': 'SELF_ONLY', "
+            f"'file_to_upload': tt_file, 'publish': False, 'privacy_level': 'SELF_ONLY', "
             f"'caption': {json.dumps(tt_caption[:2200])}}})\n"
             f"print('YT:', json.dumps(yt_res)[:400], 'ERR:', yt_err)\n"
             f"print('TT:', json.dumps(tt_res)[:400], 'ERR:', tt_err)\n"
         )
         wb_res = client.call_tool(
             "COMPOSIO_REMOTE_WORKBENCH",
-            {"code_to_execute": wb_code, "thought": "Upload daily MP4 to S3 and publish to YouTube Shorts + TikTok"},
+            {"code_to_execute": wb_code, "thought": "Upload music MP4 to YouTube Shorts and silent MP4 to TikTok"},
         )
         results["youtube_and_tiktok"] = wb_res
 
