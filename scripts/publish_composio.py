@@ -46,6 +46,7 @@ class ComposioMCPClient:
 
     def _parse_response(self, resp: requests.Response) -> dict:
         resp.raise_for_status()
+        resp.encoding = "utf-8"
         if "mcp-session-id" in resp.headers:
             self.session_id = resp.headers["mcp-session-id"]
         ctype = resp.headers.get("content-type", "")
@@ -69,7 +70,7 @@ class ComposioMCPClient:
         body = {"jsonrpc": "2.0", "id": self._req_id, "method": method}
         if params is not None:
             body["params"] = params
-        resp = requests.post(MCP_URL, headers=self._headers(), json=body, timeout=60)
+        resp = requests.post(MCP_URL, headers=self._headers(), json=body, timeout=120)
         return self._parse_response(resp)
 
     def initialize(self) -> dict:
@@ -231,23 +232,43 @@ def cmd_publish(brief_path: Path, live: bool):
             {"page_id": fb_page_id, "message": fb_caption, "photo_urls": photo_urls},
         )
 
-    # 3. TikTok Video (verified Composio schema)
+    # 3 & 5. Upload MP4 once to Composio S3 via Workbench -> publish TikTok + YouTube Shorts
     if assets["video"]:
+        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
         tt_caption = (
             brief["tiktok"]["caption"]
             + " | Book ($24.99): noovernightmillions.com/buy.html "
             + " ".join(brief["tiktok"].get("hashtags", []))
         )
-        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
-        results["tiktok"] = exec_toolkit_tool(
-            client,
-            "TIKTOK_PUBLISH_VIDEO",
-            {
-                "video_url": video_url,
-                "caption": tt_caption[:2200],
-                "privacy_level": "PUBLIC_TO_EVERYONE",
-            },
+        yt_title = (brief["tiktok"]["hook"][:88].rstrip(".") + " #Shorts")[:100]
+        yt_desc = (
+            brief["tiktok"]["caption"]
+            + f"\n\nFree 0-100 AI Visibility Checker (no email wall): {checker_url}"
+            + f"\nFull Playbook + Ready-Made AI Prompts ($24.99 one-time): {buy_url}\n\n"
+            + " ".join(brief["tiktok"].get("hashtags", []))
+            + " #Shorts"
         )
+        yt_tags = [t.lstrip("#") for t in brief["tiktok"].get("hashtags", [])] + ["Shorts", "ecommerceSEO", "AISEO"]
+
+        wb_code = (
+            f"import urllib.request, json\n"
+            f"urllib.request.urlretrieve({json.dumps(video_url)}, '/tmp/daily_video.mp4')\n"
+            f"up_data, up_err = upload_local_file('/tmp/daily_video.mp4')\n"
+            f"file_obj = {{'name': 'tiktok_reel.mp4', 'mimetype': 'video/mp4', 's3key': up_data['s3key']}}\n"
+            f"yt_res, yt_err = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', {{"
+            f"'title': {json.dumps(yt_title)}, 'description': {json.dumps(yt_desc)}, "
+            f"'categoryId': '27', 'privacyStatus': 'public', 'videoFile': file_obj, 'tags': {json.dumps(yt_tags)}}})\n"
+            f"tt_res, tt_err = run_composio_tool('TIKTOK_UPLOAD_VIDEO', {{"
+            f"'file_to_upload': file_obj, 'publish': False, 'privacy_level': 'SELF_ONLY', "
+            f"'caption': {json.dumps(tt_caption[:2200])}}})\n"
+            f"print('YT:', json.dumps(yt_res)[:400], 'ERR:', yt_err)\n"
+            f"print('TT:', json.dumps(tt_res)[:400], 'ERR:', tt_err)\n"
+        )
+        wb_res = client.call_tool(
+            "COMPOSIO_REMOTE_WORKBENCH",
+            {"code_to_execute": wb_code, "thought": "Upload daily MP4 to S3 and publish to YouTube Shorts + TikTok"},
+        )
+        results["youtube_and_tiktok"] = wb_res
 
     # 4. Pinterest Pins (optional if board_id set)
     if assets["pins"] and board_id:
@@ -267,31 +288,6 @@ def cmd_publish(brief_path: Path, live: bool):
             )
             pin_results.append(res)
         results["pinterest"] = pin_results
-
-    # 5. YouTube Shorts (verified Composio schema: YOUTUBE_MULTIPART_UPLOAD_VIDEO)
-    if assets["video"]:
-        video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
-        yt_title = (brief["tiktok"]["hook"][:88].rstrip(".") + " #Shorts")[:100]
-        yt_desc = (
-            brief["tiktok"]["caption"]
-            + "\n\nFree 0-100 AI Visibility Checker (no email wall): https://www.noovernightmillions.com/ai-visibility-checker"
-            + "\nNo Overnight Millions Playbook ($24.99 one-time): https://www.noovernightmillions.com/buy.html\n\n"
-            + " ".join(brief["tiktok"].get("hashtags", []))
-            + " #Shorts"
-        )
-        yt_tags = [t.lstrip("#") for t in brief["tiktok"].get("hashtags", [])] + ["Shorts", "ecommerceSEO", "AISEO"]
-        results["youtube"] = exec_toolkit_tool(
-            client,
-            "YOUTUBE_MULTIPART_UPLOAD_VIDEO",
-            {
-                "title": yt_title,
-                "description": yt_desc,
-                "categoryId": "27",
-                "privacyStatus": "public",
-                "videoFile": video_url,
-                "tags": yt_tags,
-            },
-        )
 
     append_history(
         {
