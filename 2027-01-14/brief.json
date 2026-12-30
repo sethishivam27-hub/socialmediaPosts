@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-14",
+  "pillar": "technical-seo-basics",
+  "topic_slug": "one-free-tool-beats-100-cold-emails",
+  "cta_type": "free_checker",
+  "instagram": {
+    "mode": "reel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Why 1 useful free tool earns more links than 100 cold emails.",
+        "body": "Spammy backlink outreach gets ignored because it asks for a favor without giving real value first."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHY IT MATTERS",
+        "headline": "What most store owners miss.",
+        "body": "People naturally share and link to genuinely helpful calculators, checklists, and instant diagnostic tools."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST SHIFT",
+        "headline": "Focus on what compounds.",
+        "body": "Build something useful enough that store owners bookmark it without being asked."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Try our own free 0.4-second AI Visibility Checker (zero login, zero email wall) at noovernightmillions.com.",
+        "body": "Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.",
+        "cta_pill": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Why 1 useful free tool earns more links than 100 cold emails.\n\nSpammy backlink outreach gets ignored because it asks for a favor without giving real value first.\n\nPeople naturally share and link to genuinely helpful calculators, checklists, and instant diagnostic tools.\n\nBuild something useful enough that store owners bookmark it without being asked.\n\nTry our own free 0.4-second AI Visibility Checker (zero login, zero email wall) at noovernightmillions.com.",
+    "hashtags": [
+      "#backlinks",
+      "#linkbuilding",
+      "#ecommerceseo",
+      "#indiehackers",
+      "#seo",
+      "#contentmarketing"
+    ]
+  },
+  "tiktok": {
+    "hook": "Why 1 useful free tool earns more links than 100 cold emails.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Why 1 useful free tool earns more links than 100 cold emails.",
+        "spoken": "Spammy backlink outreach gets ignored because it asks for a favor without giving real value first."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "Why most stores stay invisible.",
+        "spoken": "People naturally share and link to genuinely helpful calculators, checklists, and instant diagnostic tools."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST FIX",
+        "headline": "Clarity beats hype every time.",
+        "spoken": "Build something useful enough that store owners bookmark it without being asked."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Take the next step today.",
+        "spoken": "Try our own free 0.4-second AI Visibility Checker (zero login, zero email wall) at noovernightmillions.com.",
+        "cta": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Why 1 useful free tool earns more links than 100 cold emails. Try our own free 0.4-second AI Visibility Checker (zero login, zero email wall) at noovernightmillions.com.",
+    "hashtags": [
+      "#backlinks",
+      "#linkbuilding",
+      "#ecommerceseo",
+      "#indiehackers",
+      "#seo"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "Why 1 useful free tool earns more links than 100 cold emails.",
+      "eyebrow": "E-COMMERCE SEO & AI SEARCH",
+      "headline": "Why 1 useful free tool earns more links than 100 cold emails.",
+      "bullets": [
+        "Spammy backlink outreach gets ignored because it asks for a favor without giving real value first.",
+        "People naturally share and link to genuinely helpful calculators, checklists, and instant diagnostic tools.",
+        "Build something useful enough that store owners bookmark it without being asked."
+      ],
+      "cta": "Test Your Store Free (0-100 Score) ->",
+      "description": "Why 1 useful free tool earns more links than 100 cold emails. Spammy backlink outreach gets ignored because it asks for a favor without giving real value first. Try our own free 0.4-second AI Visibility Checker (zero login, zero email wall) at noovernightmillions.com. Visit https://www.noovernightmillions.com/ai-visibility-checker",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Online Stores (2027-01-14)",
+      "eyebrow": "FREE TOOL \u00b7 ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Run Free 0-100 Store Scan ->",
+      "description": "Test whether Google, ChatGPT, and Perplexity can read and cite your online store in 0.4 seconds (zero email wall) at https://www.noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}

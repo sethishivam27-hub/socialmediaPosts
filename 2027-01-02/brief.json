@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-02",
+  "pillar": "value-first-content",
+  "topic_slug": "why-95-percent-ai-blogs-get-zero-traffic",
+  "cta_type": "book_bridge",
+  "instagram": {
+    "mode": "reel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Why 95% of AI blog posts get zero traffic.",
+        "body": "Publishing generic AI drafts does not build rankings. Google and AI engines ignore thin, robotic filler."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHY IT MATTERS",
+        "headline": "What most store owners miss.",
+        "body": "Google does not penalize AI assistance. It penalizes unhelpful, mass-produced content with zero original value."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST SHIFT",
+        "headline": "Focus on what compounds.",
+        "body": "Winning stores ground every article in real buyer questions, verified facts, and one consistent human brand voice."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "WANT THE IN-DEPTH BLUEPRINT?",
+        "headline": "Want the full in-depth content system and ready-made AI prompts? Grab No Overnight Millions ($24.99 one-time).",
+        "body": "Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.",
+        "cta_pill": "noovernightmillions.com/buy.html"
+      }
+    ],
+    "caption": "Why 95% of AI blog posts get zero traffic.\n\nPublishing generic AI drafts does not build rankings. Google and AI engines ignore thin, robotic filler.\n\nGoogle does not penalize AI assistance. It penalizes unhelpful, mass-produced content with zero original value.\n\nWinning stores ground every article in real buyer questions, verified facts, and one consistent human brand voice.\n\nWant the full in-depth content system and ready-made AI prompts? Grab No Overnight Millions ($24.99 one-time).",
+    "hashtags": [
+      "#aiwriting",
+      "#ecommerceseo",
+      "#contentmarketing",
+      "#shopify",
+      "#aiseo",
+      "#indiehackers"
+    ]
+  },
+  "tiktok": {
+    "hook": "Why 95% of AI blog posts get zero traffic.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Why 95% of AI blog posts get zero traffic.",
+        "spoken": "Publishing generic AI drafts does not build rankings. Google and AI engines ignore thin, robotic filler."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "Why most stores stay invisible.",
+        "spoken": "Google does not penalize AI assistance. It penalizes unhelpful, mass-produced content with zero original value."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST FIX",
+        "headline": "Clarity beats hype every time.",
+        "spoken": "Winning stores ground every article in real buyer questions, verified facts, and one consistent human brand voice."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "WANT THE IN-DEPTH BLUEPRINT?",
+        "headline": "Take the next step today.",
+        "spoken": "Want the full in-depth content system and ready-made AI prompts? Grab No Overnight Millions ($24.99 one-time).",
+        "cta": "noovernightmillions.com/buy.html"
+      }
+    ],
+    "caption": "Why 95% of AI blog posts get zero traffic. Want the full in-depth content system and ready-made AI prompts? Grab No Overnight Millions ($24.99 one-time).",
+    "hashtags": [
+      "#aiwriting",
+      "#ecommerceseo",
+      "#contentmarketing",
+      "#shopify",
+      "#aiseo"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "Why 95% of AI blog posts get zero traffic.",
+      "eyebrow": "E-COMMERCE SEO & AI SEARCH",
+      "headline": "Why 95% of AI blog posts get zero traffic.",
+      "bullets": [
+        "Publishing generic AI drafts does not build rankings. Google and AI engines ignore thin, robotic filler.",
+        "Google does not penalize AI assistance. It penalizes unhelpful, mass-produced content with zero original value.",
+        "Winning stores ground every article in real buyer questions, verified facts, and one consistent human brand voice."
+      ],
+      "cta": "Get the Full Playbook ($24.99) ->",
+      "description": "Why 95% of AI blog posts get zero traffic. Publishing generic AI drafts does not build rankings. Google and AI engines ignore thin, robotic filler. Want the full in-depth content system and ready-made AI prompts? Grab No Overnight Millions ($24.99 one-time). Visit https://www.noovernightmillions.com/buy.html",
+      "destination_url": "https://www.noovernightmillions.com/buy.html"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Online Stores (2027-01-02)",
+      "eyebrow": "FREE TOOL \u00b7 ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Run Free 0-100 Store Scan ->",
+      "description": "Test whether Google, ChatGPT, and Perplexity can read and cite your online store in 0.4 seconds (zero email wall) at https://www.noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-01",
+  "pillar": "ai-search-geo",
+  "topic_slug": "aeo-vs-seo-2026",
+  "cta_type": "free_checker",
+  "instagram": {
+    "mode": "reel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough.",
+        "body": "Ranking a blue link is no longer the whole game. Shoppers now ask ChatGPT and Perplexity directly."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHY IT MATTERS",
+        "headline": "What most store owners miss.",
+        "body": "Traditional SEO gets your link listed. Answer Engine Optimization (AEO) gets your store quoted inside the answer."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST SHIFT",
+        "headline": "Focus on what compounds.",
+        "body": "Clear 40-word answers, clean product specs, and structured FAQs make AI assistants trust and cite your brand."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Want to see if your store is ready for both Google and AI answers? Run a free 0.4-second check (zero email wall).",
+        "body": "Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.",
+        "cta_pill": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough.\n\nRanking a blue link is no longer the whole game. Shoppers now ask ChatGPT and Perplexity directly.\n\nTraditional SEO gets your link listed. Answer Engine Optimization (AEO) gets your store quoted inside the answer.\n\nClear 40-word answers, clean product specs, and structured FAQs make AI assistants trust and cite your brand.\n\nWant to see if your store is ready for both Google and AI answers? Run a free 0.4-second check (zero email wall).",
+    "hashtags": [
+      "#aeo",
+      "#ecommerceseo",
+      "#aiseo",
+      "#shopifytips",
+      "#geo",
+      "#indiehackers"
+    ]
+  },
+  "tiktok": {
+    "hook": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough.",
+        "spoken": "Ranking a blue link is no longer the whole game. Shoppers now ask ChatGPT and Perplexity directly."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "Why most stores stay invisible.",
+        "spoken": "Traditional SEO gets your link listed. Answer Engine Optimization (AEO) gets your store quoted inside the answer."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST FIX",
+        "headline": "Clarity beats hype every time.",
+        "spoken": "Clear 40-word answers, clean product specs, and structured FAQs make AI assistants trust and cite your brand."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Take the next step today.",
+        "spoken": "Want to see if your store is ready for both Google and AI answers? Run a free 0.4-second check (zero email wall).",
+        "cta": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough. Want to see if your store is ready for both Google and AI answers? Run a free 0.4-second check (zero email wall).",
+    "hashtags": [
+      "#aeo",
+      "#ecommerceseo",
+      "#aiseo",
+      "#shopifytips",
+      "#geo"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough.",
+      "eyebrow": "E-COMMERCE SEO & AI SEARCH",
+      "headline": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough.",
+      "bullets": [
+        "Ranking a blue link is no longer the whole game. Shoppers now ask ChatGPT and Perplexity directly.",
+        "Traditional SEO gets your link listed. Answer Engine Optimization (AEO) gets your store quoted inside the answer.",
+        "Clear 40-word answers, clean product specs, and structured FAQs make AI assistants trust and cite your brand."
+      ],
+      "cta": "Test Your Store Free (0-100 Score) ->",
+      "description": "SEO vs AEO in 30 seconds: why ranking #1 on Google is not enough. Ranking a blue link is no longer the whole game. Shoppers now ask ChatGPT and Perplexity directly. Want to see if your store is ready for both Google and AI answers? Run a free 0.4-second check (zero email wall). Visit https://www.noovernightmillions.com/ai-visibility-checker",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Online Stores (2027-01-01)",
+      "eyebrow": "FREE TOOL \u00b7 ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Run Free 0-100 Store Scan ->",
+      "description": "Test whether Google, ChatGPT, and Perplexity can read and cite your online store in 0.4 seconds (zero email wall) at https://www.noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}

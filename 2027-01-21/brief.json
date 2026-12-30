@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-21",
+  "pillar": "technical-seo-basics",
+  "topic_slug": "still-using-free-search-submission-sites",
+  "cta_type": "free_checker",
+  "instagram": {
+    "mode": "reel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Still using free search submission sites? Stop.",
+        "body": "Old 2009 directory submission sites do nothing for modern Google or AI search visibility."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHY IT MATTERS",
+        "headline": "What most store owners miss.",
+        "body": "Modern engines discover your store through clean XML sitemaps, internal links, and instant indexing pings."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST SHIFT",
+        "headline": "Focus on what compounds.",
+        "body": "Focus on clean crawlable pages instead of outdated spam tricks."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Check your store's sitemap and crawlability score free in 0.4 seconds at noovernightmillions.com.",
+        "body": "Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.",
+        "cta_pill": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Still using free search submission sites? Stop.\n\nOld 2009 directory submission sites do nothing for modern Google or AI search visibility.\n\nModern engines discover your store through clean XML sitemaps, internal links, and instant indexing pings.\n\nFocus on clean crawlable pages instead of outdated spam tricks.\n\nCheck your store's sitemap and crawlability score free in 0.4 seconds at noovernightmillions.com.",
+    "hashtags": [
+      "#technicalseo",
+      "#ecommerceseo",
+      "#seo",
+      "#shopifytips",
+      "#onlinestore",
+      "#website"
+    ]
+  },
+  "tiktok": {
+    "hook": "Still using free search submission sites? Stop.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Still using free search submission sites? Stop.",
+        "spoken": "Old 2009 directory submission sites do nothing for modern Google or AI search visibility."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "Why most stores stay invisible.",
+        "spoken": "Modern engines discover your store through clean XML sitemaps, internal links, and instant indexing pings."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST FIX",
+        "headline": "Clarity beats hype every time.",
+        "spoken": "Focus on clean crawlable pages instead of outdated spam tricks."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Take the next step today.",
+        "spoken": "Check your store's sitemap and crawlability score free in 0.4 seconds at noovernightmillions.com.",
+        "cta": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Still using free search submission sites? Stop. Check your store's sitemap and crawlability score free in 0.4 seconds at noovernightmillions.com.",
+    "hashtags": [
+      "#technicalseo",
+      "#ecommerceseo",
+      "#seo",
+      "#shopifytips",
+      "#onlinestore"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "Still using free search submission sites? Stop.",
+      "eyebrow": "E-COMMERCE SEO & AI SEARCH",
+      "headline": "Still using free search submission sites? Stop.",
+      "bullets": [
+        "Old 2009 directory submission sites do nothing for modern Google or AI search visibility.",
+        "Modern engines discover your store through clean XML sitemaps, internal links, and instant indexing pings.",
+        "Focus on clean crawlable pages instead of outdated spam tricks."
+      ],
+      "cta": "Test Your Store Free (0-100 Score) ->",
+      "description": "Still using free search submission sites? Stop. Old 2009 directory submission sites do nothing for modern Google or AI search visibility. Check your store's sitemap and crawlability score free in 0.4 seconds at noovernightmillions.com. Visit https://www.noovernightmillions.com/ai-visibility-checker",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Online Stores (2027-01-21)",
+      "eyebrow": "FREE TOOL \u00b7 ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Run Free 0-100 Store Scan ->",
+      "description": "Test whether Google, ChatGPT, and Perplexity can read and cite your online store in 0.4 seconds (zero email wall) at https://www.noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}

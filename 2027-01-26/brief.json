@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-26",
+  "pillar": "ai-search-geo",
+  "topic_slug": "myth-google-penalizes-all-ai-content",
+  "cta_type": "free_checker",
+  "instagram": {
+    "mode": "reel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Myth: Google penalizes all AI-assisted content.",
+        "body": "Google's official guidelines focus on helpfulness and accuracy, not whether you typed every word by hand."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHY IT MATTERS",
+        "headline": "What most store owners miss.",
+        "body": "What gets penalized is scaled content abuse: thin, repetitive pages with fake claims and zero original value."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST SHIFT",
+        "headline": "Focus on what compounds.",
+        "body": "Verify every claim, write in a real human brand voice, and genuinely help the shopper decide."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Check your blog's E-E-A-T and AI Citation Quality score free at noovernightmillions.com.",
+        "body": "Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.",
+        "cta_pill": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Myth: Google penalizes all AI-assisted content.\n\nGoogle's official guidelines focus on helpfulness and accuracy, not whether you typed every word by hand.\n\nWhat gets penalized is scaled content abuse: thin, repetitive pages with fake claims and zero original value.\n\nVerify every claim, write in a real human brand voice, and genuinely help the shopper decide.\n\nCheck your blog's E-E-A-T and AI Citation Quality score free at noovernightmillions.com.",
+    "hashtags": [
+      "#aiseo",
+      "#googleupdate",
+      "#ecommerceseo",
+      "#contentmarketing",
+      "#eeat",
+      "#seo"
+    ]
+  },
+  "tiktok": {
+    "hook": "Myth: Google penalizes all AI-assisted content.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Myth: Google penalizes all AI-assisted content.",
+        "spoken": "Google's official guidelines focus on helpfulness and accuracy, not whether you typed every word by hand."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "Why most stores stay invisible.",
+        "spoken": "What gets penalized is scaled content abuse: thin, repetitive pages with fake claims and zero original value."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST FIX",
+        "headline": "Clarity beats hype every time.",
+        "spoken": "Verify every claim, write in a real human brand voice, and genuinely help the shopper decide."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Take the next step today.",
+        "spoken": "Check your blog's E-E-A-T and AI Citation Quality score free at noovernightmillions.com.",
+        "cta": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Myth: Google penalizes all AI-assisted content. Check your blog's E-E-A-T and AI Citation Quality score free at noovernightmillions.com.",
+    "hashtags": [
+      "#aiseo",
+      "#googleupdate",
+      "#ecommerceseo",
+      "#contentmarketing",
+      "#eeat"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "Myth: Google penalizes all AI-assisted content.",
+      "eyebrow": "E-COMMERCE SEO & AI SEARCH",
+      "headline": "Myth: Google penalizes all AI-assisted content.",
+      "bullets": [
+        "Google's official guidelines focus on helpfulness and accuracy, not whether you typed every word by hand.",
+        "What gets penalized is scaled content abuse: thin, repetitive pages with fake claims and zero original value.",
+        "Verify every claim, write in a real human brand voice, and genuinely help the shopper decide."
+      ],
+      "cta": "Test Your Store Free (0-100 Score) ->",
+      "description": "Myth: Google penalizes all AI-assisted content. Google's official guidelines focus on helpfulness and accuracy, not whether you typed every word by hand. Check your blog's E-E-A-T and AI Citation Quality score free at noovernightmillions.com. Visit https://www.noovernightmillions.com/ai-visibility-checker",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Online Stores (2027-01-26)",
+      "eyebrow": "FREE TOOL \u00b7 ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Run Free 0-100 Store Scan ->",
+      "description": "Test whether Google, ChatGPT, and Perplexity can read and cite your online store in 0.4 seconds (zero email wall) at https://www.noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}

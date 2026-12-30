@@ -1,0 +1,111 @@
+{
+  "date": "2027-01-11",
+  "pillar": "ai-search-geo",
+  "topic_slug": "myth-blocking-ai-crawlers-protects-store",
+  "cta_type": "free_checker",
+  "instagram": {
+    "mode": "reel",
+    "slides": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Myth: Blocking AI crawlers protects your online store.",
+        "body": "Many store firewalls block GPTBot, PerplexityBot, and ClaudeBot by default without telling the owner."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "WHY IT MATTERS",
+        "headline": "What most store owners miss.",
+        "body": "When shoppers ask AI assistants what product to buy, blocked stores simply do not exist in the answer."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST SHIFT",
+        "headline": "Focus on what compounds.",
+        "body": "Allowing clean AI crawl access while keeping private cart and account pages protected is the smart balance."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Check if your store is accidentally blocking AI bots in 0.4 seconds (free, zero email wall).",
+        "body": "Works on Shopify, WooCommerce, Next.js, WordPress, and custom stores.",
+        "cta_pill": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Myth: Blocking AI crawlers protects your online store.\n\nMany store firewalls block GPTBot, PerplexityBot, and ClaudeBot by default without telling the owner.\n\nWhen shoppers ask AI assistants what product to buy, blocked stores simply do not exist in the answer.\n\nAllowing clean AI crawl access while keeping private cart and account pages protected is the smart balance.\n\nCheck if your store is accidentally blocking AI bots in 0.4 seconds (free, zero email wall).",
+    "hashtags": [
+      "#aiseo",
+      "#geo",
+      "#robotstxt",
+      "#ecommerceseo",
+      "#shopifytips",
+      "#chatgpt"
+    ]
+  },
+  "tiktok": {
+    "hook": "Myth: Blocking AI crawlers protects your online store.",
+    "script_segments": [
+      {
+        "theme": "dark",
+        "eyebrow": "NO OVERNIGHT MILLIONS",
+        "headline": "Myth: Blocking AI crawlers protects your online store.",
+        "spoken": "Many store firewalls block GPTBot, PerplexityBot, and ClaudeBot by default without telling the owner."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE REAL PROBLEM",
+        "headline": "Why most stores stay invisible.",
+        "spoken": "When shoppers ask AI assistants what product to buy, blocked stores simply do not exist in the answer."
+      },
+      {
+        "theme": "light",
+        "eyebrow": "THE HONEST FIX",
+        "headline": "Clarity beats hype every time.",
+        "spoken": "Allowing clean AI crawl access while keeping private cart and account pages protected is the smart balance."
+      },
+      {
+        "theme": "dark",
+        "eyebrow": "FREE TOOL \u00b7 ZERO EMAIL WALL",
+        "headline": "Take the next step today.",
+        "spoken": "Check if your store is accidentally blocking AI bots in 0.4 seconds (free, zero email wall).",
+        "cta": "noovernightmillions.com/ai-visibility-checker"
+      }
+    ],
+    "caption": "Myth: Blocking AI crawlers protects your online store. Check if your store is accidentally blocking AI bots in 0.4 seconds (free, zero email wall).",
+    "hashtags": [
+      "#aiseo",
+      "#geo",
+      "#robotstxt",
+      "#ecommerceseo",
+      "#shopifytips"
+    ]
+  },
+  "pinterest": [
+    {
+      "title": "Myth: Blocking AI crawlers protects your online store.",
+      "eyebrow": "E-COMMERCE SEO & AI SEARCH",
+      "headline": "Myth: Blocking AI crawlers protects your online store.",
+      "bullets": [
+        "Many store firewalls block GPTBot, PerplexityBot, and ClaudeBot by default without telling the owner.",
+        "When shoppers ask AI assistants what product to buy, blocked stores simply do not exist in the answer.",
+        "Allowing clean AI crawl access while keeping private cart and account pages protected is the smart balance."
+      ],
+      "cta": "Test Your Store Free (0-100 Score) ->",
+      "description": "Myth: Blocking AI crawlers protects your online store. Many store firewalls block GPTBot, PerplexityBot, and ClaudeBot by default without telling the owner. Check if your store is accidentally blocking AI bots in 0.4 seconds (free, zero email wall). Visit https://www.noovernightmillions.com/ai-visibility-checker",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    },
+    {
+      "title": "Free 0-100 AI Visibility Checker for Online Stores (2027-01-11)",
+      "eyebrow": "FREE TOOL \u00b7 ZERO SIGNUP",
+      "headline": "How Ready Is Your Store for AI Search?",
+      "bullets": [
+        "Checks 10 core technical and AI crawlability signals in 0.4 seconds",
+        "Auto-discovers your blog and scores E-E-A-T, AEO, and GEO out of 100",
+        "100% free with zero login and zero email wall"
+      ],
+      "cta": "Run Free 0-100 Store Scan ->",
+      "description": "Test whether Google, ChatGPT, and Perplexity can read and cite your online store in 0.4 seconds (zero email wall) at https://www.noovernightmillions.com/ai-visibility-checker.",
+      "destination_url": "https://www.noovernightmillions.com/ai-visibility-checker"
+    }
+  ]
+}
