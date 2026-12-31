@@ -377,8 +377,22 @@ def cmd_publish(brief_path: Path, live: bool):
     )
     print("LIVE PUBLISH SUMMARY:")
     for plat, val in results.items():
-        s = json.dumps(val)
-        print(f"  [{plat.upper()}] {s[:350]}")
+        if plat == "youtube_and_tiktok":
+            txt = (val.get("result", {}).get("content") or [{}])[0].get("text", "")
+            parsed = json.loads(txt) if isinstance(txt, str) and txt.startswith("{") else {}
+            stdout = (parsed.get("data") or {}).get("stdout", "")
+            stderr = (parsed.get("data") or {}).get("stderr", "")
+            print(f"  [YOUTUBE_AND_TIKTOK] successful={parsed.get('successful')}")
+            if stdout:
+                for line in stdout.splitlines():
+                    print(f"    {line}")
+            if stderr:
+                print(f"    STDERR: {stderr[:600]}")
+            if not stdout and not stderr:
+                print(f"    {json.dumps(val)[:1000]}")
+        else:
+            s = json.dumps(val)
+            print(f"  [{plat.upper()}] {s[:800]}")
 
 
 if __name__ == "__main__":
