@@ -13,6 +13,20 @@
         "pinterest",
         "youtube"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "published_at_utc": "2026-12-31T16:41:15+00:00",
+      "pillar": "anti-guru-truths",
+      "topic_slug": "starting-online-store-dont-burn-first-1000-on-meta-ads",
+      "cta_type": "book_bridge",
+      "platforms": [
+        "instagram",
+        "tiktok",
+        "pinterest",
+        "youtube"
+      ],
+      "notes": "Logged after workflow #53001187672 push race; FACEBOOK_REEL and FACEBOOK_POST returned Invalid request data provided."
     }
   ]
 }
