@@ -275,7 +275,12 @@ def cmd_publish(brief_path: Path, live: bool):
         results["facebook_reel"] = exec_toolkit_tool(
             client,
             "FACEBOOK_PUBLISH_PAGE_REEL",
-            {"page_id": fb_page_id, "video_url": video_url, "description": fb_caption},
+            {
+                "page_id": fb_page_id,
+                "file_url": video_url,
+                "description": fb_caption,
+                "video_state": "PUBLISHED",
+            },
         )
 
     # 2b. Facebook Page Photo Post (slide-01.png) alongside the Reel
@@ -288,7 +293,12 @@ def cmd_publish(brief_path: Path, live: bool):
         results["facebook_post"] = exec_toolkit_tool(
             client,
             "FACEBOOK_CREATE_PHOTO_POST",
-            {"page_id": fb_page_id, "photo_url": post_img_url, "message": fb_caption},
+            {
+                "page_id": fb_page_id,
+                "url": post_img_url,
+                "message": fb_caption,
+                "published": True,
+            },
         )
 
     # 3 & 5. Upload MP4s to Composio S3 via Workbench -> YouTube Shorts (with music) + TikTok (silent, no music)
