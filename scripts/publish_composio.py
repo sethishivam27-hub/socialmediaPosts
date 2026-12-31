@@ -301,7 +301,8 @@ def cmd_publish(brief_path: Path, live: bool):
             },
         )
 
-    # 3 & 5. Upload MP4s to Composio S3 via Workbench -> YouTube Shorts (with music) + TikTok (silent, no music)
+    # 3 & 5. YouTube Shorts (Direct Data API v3 when YOUTUBE_* creds exist; avoids Composio 429 quota)
+    #        + TikTok (silent, no music) via Composio Workbench
     if assets["video"]:
         video_url = f"{media_base}/{date_str}/video/tiktok_reel.mp4"
         tiktok_silent_url = f"{media_base}/{date_str}/video/tiktok_silent.mp4"
@@ -320,31 +321,73 @@ def cmd_publish(brief_path: Path, live: bool):
         )
         yt_tags = [t.lstrip("#") for t in brief["tiktok"].get("hashtags", [])] + ["Shorts", "ecommerceSEO", "AISEO"]
 
-        wb_code = (
-            f"import urllib.request, json\n"
-            f"urllib.request.urlretrieve({json.dumps(video_url)}, '/tmp/daily_video.mp4')\n"
-            f"up_yt, _ = upload_local_file('/tmp/daily_video.mp4')\n"
-            f"yt_file = {{'name': 'tiktok_reel.mp4', 'mimetype': 'video/mp4', 's3key': up_yt['s3key']}}\n"
-            f"try:\n"
-            f"    urllib.request.urlretrieve({json.dumps(tiktok_silent_url)}, '/tmp/tiktok_silent.mp4')\n"
-            f"    up_tt, _ = upload_local_file('/tmp/tiktok_silent.mp4')\n"
-            f"    tt_file = {{'name': 'tiktok_silent.mp4', 'mimetype': 'video/mp4', 's3key': up_tt['s3key']}}\n"
-            f"except Exception:\n"
-            f"    tt_file = yt_file\n"
-            f"yt_res, yt_err = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', {{"
-            f"'title': {json.dumps(yt_title)}, 'description': {json.dumps(yt_desc)}, "
-            f"'categoryId': '27', 'privacyStatus': 'public', 'videoFile': yt_file, 'tags': {json.dumps(yt_tags)}}})\n"
-            f"tt_res, tt_err = run_composio_tool('TIKTOK_UPLOAD_VIDEO', {{"
-            f"'file_to_upload': tt_file, 'publish': False, 'privacy_level': 'SELF_ONLY', "
-            f"'caption': {json.dumps(tt_caption[:2200])}}})\n"
-            f"print('YT:', json.dumps(yt_res)[:400], 'ERR:', yt_err)\n"
-            f"print('TT:', json.dumps(tt_res)[:400], 'ERR:', tt_err)\n"
+        has_direct_yt = bool(
+            os.getenv("YOUTUBE_CLIENT_ID", "").strip()
+            and os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
+            and os.getenv("YOUTUBE_REFRESH_TOKEN", "").strip()
         )
-        wb_res = client.call_tool(
-            "COMPOSIO_REMOTE_WORKBENCH",
-            {"code_to_execute": wb_code, "thought": "Upload music MP4 to YouTube Shorts and silent MP4 to TikTok"},
-        )
-        results["youtube_and_tiktok"] = wb_res
+
+        if has_direct_yt:
+            try:
+                from youtube_upload import upload_video_direct
+
+                results["youtube_direct"] = upload_video_direct(
+                    assets["video"],
+                    title=yt_title,
+                    description=yt_desc,
+                    tags=yt_tags,
+                    category_id="27",
+                    privacy_status="public",
+                )
+            except Exception as exc:
+                results["youtube_direct"] = {"successful": False, "error": str(exc)}
+
+            wb_code = (
+                f"import urllib.request, json\n"
+                f"try:\n"
+                f"    urllib.request.urlretrieve({json.dumps(tiktok_silent_url)}, '/tmp/tiktok_silent.mp4')\n"
+                f"    up_tt, _ = upload_local_file('/tmp/tiktok_silent.mp4')\n"
+                f"    tt_file = {{'name': 'tiktok_silent.mp4', 'mimetype': 'video/mp4', 's3key': up_tt['s3key']}}\n"
+                f"except Exception:\n"
+                f"    urllib.request.urlretrieve({json.dumps(video_url)}, '/tmp/daily_video.mp4')\n"
+                f"    up_tt, _ = upload_local_file('/tmp/daily_video.mp4')\n"
+                f"    tt_file = {{'name': 'tiktok_reel.mp4', 'mimetype': 'video/mp4', 's3key': up_tt['s3key']}}\n"
+                f"tt_res, tt_err = run_composio_tool('TIKTOK_UPLOAD_VIDEO', {{"
+                f"'file_to_upload': tt_file, 'publish': False, 'privacy_level': 'SELF_ONLY', "
+                f"'caption': {json.dumps(tt_caption[:2200])}}})\n"
+                f"print('TT:', json.dumps(tt_res)[:400], 'ERR:', tt_err)\n"
+            )
+            wb_res = client.call_tool(
+                "COMPOSIO_REMOTE_WORKBENCH",
+                {"code_to_execute": wb_code, "thought": "Upload silent MP4 to TikTok"},
+            )
+            results["youtube_and_tiktok"] = wb_res
+        else:
+            wb_code = (
+                f"import urllib.request, json\n"
+                f"urllib.request.urlretrieve({json.dumps(video_url)}, '/tmp/daily_video.mp4')\n"
+                f"up_yt, _ = upload_local_file('/tmp/daily_video.mp4')\n"
+                f"yt_file = {{'name': 'tiktok_reel.mp4', 'mimetype': 'video/mp4', 's3key': up_yt['s3key']}}\n"
+                f"try:\n"
+                f"    urllib.request.urlretrieve({json.dumps(tiktok_silent_url)}, '/tmp/tiktok_silent.mp4')\n"
+                f"    up_tt, _ = upload_local_file('/tmp/tiktok_silent.mp4')\n"
+                f"    tt_file = {{'name': 'tiktok_silent.mp4', 'mimetype': 'video/mp4', 's3key': up_tt['s3key']}}\n"
+                f"except Exception:\n"
+                f"    tt_file = yt_file\n"
+                f"yt_res, yt_err = run_composio_tool('YOUTUBE_MULTIPART_UPLOAD_VIDEO', {{"
+                f"'title': {json.dumps(yt_title)}, 'description': {json.dumps(yt_desc)}, "
+                f"'categoryId': '27', 'privacyStatus': 'public', 'videoFile': yt_file, 'tags': {json.dumps(yt_tags)}}})\n"
+                f"tt_res, tt_err = run_composio_tool('TIKTOK_UPLOAD_VIDEO', {{"
+                f"'file_to_upload': tt_file, 'publish': False, 'privacy_level': 'SELF_ONLY', "
+                f"'caption': {json.dumps(tt_caption[:2200])}}})\n"
+                f"print('YT:', json.dumps(yt_res)[:400], 'ERR:', yt_err)\n"
+                f"print('TT:', json.dumps(tt_res)[:400], 'ERR:', tt_err)\n"
+            )
+            wb_res = client.call_tool(
+                "COMPOSIO_REMOTE_WORKBENCH",
+                {"code_to_execute": wb_code, "thought": "Upload music MP4 to YouTube Shorts and silent MP4 to TikTok"},
+            )
+            results["youtube_and_tiktok"] = wb_res
 
     # 4. Pinterest Pins (optional if board_id set)
     if assets["pins"] and board_id:
