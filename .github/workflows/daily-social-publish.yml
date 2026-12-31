@@ -2,8 +2,8 @@ name: Daily USA Social Autopilot (IG + FB + TikTok + Pinterest)
 
 on:
   schedule:
-    # 14:00 UTC = 9:00 AM EST (USA Morning Peak) / 3:00 PM CET
-    - cron: "0 14 * * *"
+    # 17:00 UTC = 6:00 PM CET (Germany) / 12:00 PM EST (NY) / 9:00 AM PST (LA)
+    - cron: "0 17 * * *"
   workflow_dispatch:
     inputs:
       target_date:
