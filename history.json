@@ -1,33 +1,20 @@
 {
   "published": [
     {
-      "date": "2026-12-30",
-      "published_at_utc": "2026-12-30T11:05:38.827409+00:00",
+      "date": "2027-01-01",
+      "published_at_utc": "2027-01-01T09:54:41.308883+00:00",
       "pillar": "ai-search-geo",
-      "topic_slug": "why-chatgpt-skips-js-ecommerce-stores",
+      "topic_slug": "aeo-vs-seo-2026",
       "cta_type": "free_checker",
       "platforms": [
-        "instagram",
-        "facebook",
-        "tiktok",
-        "pinterest",
-        "youtube"
+        "instagram_reel",
+        "instagram_post",
+        "facebook_reel",
+        "facebook_post",
+        "youtube_direct",
+        "youtube_and_tiktok",
+        "pinterest"
       ]
-    },
-    {
-      "date": "2026-12-31",
-      "published_at_utc": "2026-12-31T16:41:15+00:00",
-      "pillar": "anti-guru-truths",
-      "topic_slug": "starting-online-store-dont-burn-first-1000-on-meta-ads",
-      "cta_type": "book_bridge",
-      "platforms": [
-        "instagram",
-        "facebook",
-        "tiktok",
-        "pinterest",
-        "youtube"
-      ],
-      "notes": "All 5 platforms live. IG/YT/TT/Pinterest via workflow #53001187672; FB Reel (1206693642284015) & FB Post (1548415495031518_122097220293610053) published after fixing file_url/url params in 4ee6f5d."
     }
   ]
 }
