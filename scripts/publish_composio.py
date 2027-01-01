@@ -283,24 +283,6 @@ def cmd_publish(brief_path: Path, live: bool):
             },
         )
 
-    # 2b. Facebook Page Photo Post (slide-01.png) alongside the Reel
-    if assets["ig_slides"] and fb_page_id:
-        fb_caption = brief["instagram"]["caption"]
-        if buy_url not in fb_caption:
-            fb_caption += links_footer
-        fb_caption += "\n\n" + " ".join(brief["instagram"].get("hashtags", []))
-        post_img_url = f"{media_base}/{date_str}/instagram/{assets['ig_slides'][0].name}"
-        results["facebook_post"] = exec_toolkit_tool(
-            client,
-            "FACEBOOK_CREATE_PHOTO_POST",
-            {
-                "page_id": fb_page_id,
-                "url": post_img_url,
-                "message": fb_caption,
-                "published": True,
-            },
-        )
-
     # 3 & 5. YouTube Shorts (Direct Data API v3 when YOUTUBE_* creds exist; avoids Composio 429 quota)
     #        + TikTok (silent, no music) via Composio Workbench
     if assets["video"]:
