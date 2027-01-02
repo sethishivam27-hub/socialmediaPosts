@@ -15,6 +15,28 @@
         "youtube_and_tiktok",
         "pinterest"
       ]
+    },
+    {
+      "date": "2027-01-02",
+      "published_at_utc": "2027-01-02T16:31:33.684857+00:00",
+      "pillar": "ai-search-geo",
+      "topic_slug": "ryan-chatgpt-sent-him-to-my-rival-clay",
+      "cta_type": "free_checker",
+      "platforms": [
+        "youtube_direct",
+        "instagram_reel",
+        "facebook_reel",
+        "tiktok",
+        "pinterest"
+      ],
+      "ids": {
+        "youtube": "ZN7Z432t_E0",
+        "instagram_reel": "18061281761805113",
+        "instagram_comment": "18110412992371146",
+        "facebook_reel": "1731726265262394",
+        "facebook_comment": "1731726265262394_1503694301108002",
+        "pinterest_pin": "223420831512191302"
+      }
     }
   ]
 }
